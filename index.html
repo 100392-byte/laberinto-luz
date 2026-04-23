@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen: El Laberinto de Luz</title>
+    <style>
+        :root {
+            --cursor-x: 50%;
+            --cursor-y: 50%;
+            --radius: 150px;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        header {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            pointer-events: none; /* Para que no estorbe al mouse */
+        }
+
+        h1 { margin: 0; font-size: 1.5rem; color: #ffd700; }
+        p { margin: 5px 0 0; opacity: 0.8; }
+
+        /* Capa de oscuridad con efecto linterna */
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(
+                circle var(--radius) at var(--cursor-x) var(--cursor-y),
+                transparent 10%,
+                rgba(0, 0, 0, 0.95) 100%
+            );
+            z-index: 10;
+            pointer-events: none;
+            transition: background 0.5s ease;
+        }
+
+        /* El tesoro escondido */
+        #tesoro {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            cursor: pointer;
+            z-index: 5;
+            transition: transform 0.2s;
+        }
+
+        #tesoro:hover {
+            transform: scale(1.1);
+        }
+
+        /* Pantalla de Victoria */
+        #victory-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            color: black;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: -1; /* Oculto inicialmente */
+        }
+
+        .show-victory #victory-screen {
+            display: flex;
+            z-index: 1000;
+        }
+
+        .show-victory #overlay {
+            display: none;
+        }
+
+        #victory-message {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        #celebration-gif {
+            max-width: 80%;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Proyecto: El Laberinto de Luz</h1>
+        <p>Alumno: Paula Sofia Arcia</p>
+    </header>
+
+    <div id="overlay"></div>
+
+    <img src="tesoro.png" id="tesoro" alt="Tesoro">
+
+    <div id="victory-screen">
+        <div id="victory-message">¡Nivel Hacker Superado!</div>
+      <img id="celebration-gif" src="https://i.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.webp" alt="Celebración">    <script>
+        const overlay = document.getElementById('overlay');
+        const tesoro = document.getElementById('tesoro');
+        const body = document.body;
+
+        // 1. Mover la linterna con el mouse
+        window.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            
+            document.documentElement.style.setProperty('--cursor-x', x + '%');
+            document.documentElement.style.setProperty('--cursor-y', y + '%');
+        });
+
+        // 2. Posicionar el tesoro aleatoriamente al cargar
+        function posicionarTesoro() {
+            const maxX = window.innerWidth - 150;
+            const maxY = window.innerHeight - 150;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            tesoro.style.left = randomX + 'px';
+            tesoro.style.top = randomY + 'px';
+        }
+
+        window.onload = posicionarTesoro;
+
+        // 3. Lógica de Victoria al hacer clic
+        tesoro.addEventListener('click', () => {
+            body.classList.add('show-victory');
+        });
+    </script>
+</body>
+</html>
